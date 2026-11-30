@@ -1,0 +1,2 @@
+# 每 5 分钟构建；成功后向 Uptime Kuma 上报（Push 监控 12），失败/漏跑会告警
+*/5 * * * * root /usr/local/bin/build-techsite.sh
