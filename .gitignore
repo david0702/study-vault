@@ -17,3 +17,6 @@ feed.xml
 sitemap.xml
 feeds.json
 media/
+
+# 每篇笔记的静态分享页（含转载全文），不进仓库
+n/
