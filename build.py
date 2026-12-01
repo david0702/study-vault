@@ -297,7 +297,7 @@ def collect():
         sys.exit(f"No notes directory at {NOTES_DIR}")
 
     notes = []
-    for path in sorted(NOTES_DIR.glob("*.md")):
+    for path in sorted(NOTES_DIR.rglob("*.md")):
         if path.name.startswith("_"):
             continue
         meta, body = parse_frontmatter(path.read_text(encoding="utf-8"))
@@ -458,7 +458,7 @@ def main():
             "source_url": n["source_url"],
             "license": n["license"],
             "modified": n["modified"],
-            "repost": n["folder"].strip() == "60 转载",
+            "repost": n["folder"].strip().startswith(("60", "61", "62")),
             "split": len(n["body"]) > 150000,
             "chapters": len(split_chapters(n["body"])),
             "summary": n["summary"],
@@ -513,10 +513,19 @@ def main():
         ],
     }, "search-index.json")
 
-    # 5) RSS 2.0（订阅用；链接仍是 hash 路由，读者点开即可）
+    def is_repost(n):
+        _f = n.get("folder") or ""
+        return bool(
+            n.get("source")
+            or n.get("license")
+            or _f.startswith(("50 ", "60 ", "61 ", "62 ", "70 "))
+        )
+
+    # 5) RSS 2.0（公网仅输出原创，站内仍保留全部转载与翻译全文）
     recent = sorted(notes, key=lambda x: (x["updated"] or x["created"] or ""), reverse=True)
+    feed_notes = [n for n in recent if not is_repost(n)]
     items = []
-    for idx, n in enumerate(recent):
+    for idx, n in enumerate(feed_notes):
         desc = n["summary"] or plains.get(n["slug"], "")[:200]
         body = n["body"]
         # 只有最近 12 条带全文（控制 feed 体积）；更早的只留摘要
@@ -538,7 +547,7 @@ def main():
         items.append(
             f"""    <item>
       <title>{hesc(n['title'])}</title>
-      <link>{SITE}/?n={n['slug']}</link>
+      <link>{SITE}/n/{n['slug']}/</link>
       <guid isPermaLink="false">{SITE}/n/{n['slug']}</guid>
       <pubDate>{rfc822(n['updated'] or n['created'])}</pubDate>
       <category>{hesc(n['folder'])}</category>
@@ -553,7 +562,7 @@ def main():
     <link>{SITE}/</link>
     <description>{hesc(vault['tagline'] or '个人技术笔记')}</description>
     <language>zh-CN</language>
-    <lastBuildDate>{rfc822(recent[0]["updated"] or recent[0]["created"]) if recent else rfc822(datetime.now(TZ))}</lastBuildDate>
+    <lastBuildDate>{rfc822(feed_notes[0]["updated"] or feed_notes[0]["created"]) if feed_notes else rfc822(datetime.now(TZ))}</lastBuildDate>
     <atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>
 {chr(10).join(items)}
   </channel>
@@ -570,9 +579,7 @@ def main():
     <priority>1.0</priority>
   </url>"""]
     for n in recent:
-        _f = n.get("folder") or ""
-        if (n.get("source") or n.get("license")
-                or _f.startswith(("50 ", "60 ", "70 "))):
+        if is_repost(n):
             continue  # 转载/译本页 noindex，不进 sitemap
         d = (n["updated"] or n["created"] or latest)[:10]
         urls.append(f"""  <url>
