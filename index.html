@@ -18,7 +18,7 @@
     </script>
     <meta
       name="viewport"
-      content="width=device-width, viewport-fit=cover"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <link
       rel="preload"
@@ -2951,6 +2951,207 @@
         flex: 0 0 auto;
       }
 
+/* mobile-b-2026-12-02 */
+      .kbd-hint {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .mob-only,
+      .mob-close,
+      .mob-nav,
+      .mob-beian {
+        display: none;
+      }
+      @media (max-width: 860px) {
+        body {
+          --ribbon-w: 0px !important;
+        }
+        .ribbon {
+          display: none !important;
+        }
+        .app {
+          grid-template-columns: minmax(0, 1fr) !important;
+        }
+        .side-l {
+          left: 0 !important;
+          width: min(290px, 82vw) !important;
+          transform: translateX(-105%) !important;
+          visibility: hidden;
+          pointer-events: none;
+          transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.3, 1), visibility 0.22s;
+        }
+        body[data-left="on"] .side-l {
+          transform: none !important;
+          visibility: visible;
+          pointer-events: auto;
+        }
+        .side-r {
+          visibility: hidden;
+          pointer-events: none;
+          padding-bottom: env(safe-area-inset-bottom);
+        }
+        body[data-right="on"] .side-r {
+          visibility: visible;
+          pointer-events: auto;
+        }
+        .mob-only {
+          display: inline-flex !important;
+        }
+        .mob-close {
+          display: inline-flex !important;
+          margin-left: auto;
+          width: 32px;
+          height: 32px;
+          font-size: 20px;
+          line-height: 1;
+          align-items: center;
+          justify-content: center;
+        }
+        .mob-nav {
+          display: grid !important;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 6px;
+          padding: 8px 12px 10px;
+          border-bottom: 1px solid var(--line);
+        }
+        .mob-nav a,
+        .mob-nav button {
+          min-height: 32px;
+          font-size: 12.5px;
+          border-radius: 8px;
+          border: 1px solid var(--line);
+          background: var(--bg-soft, var(--panel));
+          color: var(--fg);
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          text-decoration: none;
+          cursor: pointer;
+          font-family: inherit;
+          padding: 0 4px;
+        }
+        .topbar {
+          gap: 4px;
+          padding: 0 10px;
+        }
+        .topbar .tbtn,
+        .topbar .kbd-hint {
+          width: 36px;
+          min-width: 36px;
+          height: 36px;
+          min-height: 36px;
+          padding: 0;
+          justify-content: center;
+        }
+        #btnToc span {
+          display: none !important;
+        }
+        .crumbs {
+          font-size: 13px;
+          margin-left: 4px;
+        }
+        #ft {
+          display: none !important;
+        }
+        .side-foot {
+          display: block !important;
+          padding-bottom: max(12px, env(safe-area-inset-bottom));
+        }
+        .pad {
+          padding: 0 16px calc(36px + env(safe-area-inset-bottom)) !important;
+        }
+        .mob-beian {
+          display: flex !important;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: center;
+          gap: 6px 10px;
+          margin: 36px auto 0;
+          padding: 16px 4px 4px;
+          max-width: var(--measure, 720px);
+          border-top: 1px solid var(--line);
+          font-size: 11px;
+          color: var(--faint);
+          line-height: 1.6;
+        }
+        .mob-beian a {
+          color: inherit;
+          text-decoration: none;
+          white-space: nowrap;
+        }
+        .mob-beian .sep {
+          opacity: 0.5;
+        }
+        .note-head {
+          padding: 18px 0 0 !important;
+          margin-bottom: 16px;
+        }
+        .note-kicker {
+          font-size: 11px;
+          margin-bottom: 6px;
+        }
+        h1.note-title {
+          font-size: clamp(22px, 6vw, 28px) !important;
+          line-height: 1.24 !important;
+          margin-bottom: 10px !important;
+        }
+        .repost-line {
+          margin: 0 0 8px !important;
+          line-height: 1.55 !important;
+        }
+        .note-meta {
+          gap: 4px 6px !important;
+          line-height: 1.6 !important;
+          align-items: center;
+        }
+        .note-meta .sep:has(+ .meta-links) {
+          display: none !important;
+        }
+        .note-meta .share-btn {
+          padding: 2px 8px !important;
+          font-size: 11px !important;
+          line-height: 1.4 !important;
+          margin-left: 4px;
+        }
+        .note-tags {
+          gap: 6px !important;
+          margin-top: 10px !important;
+        }
+        .note-tags .chip {
+          min-height: 26px !important;
+          padding: 2px 9px !important;
+          font-size: 11.5px !important;
+        }
+        .md blockquote {
+          padding: 8px 12px !important;
+          margin: 14px 0 !important;
+        }
+        .feed-controls {
+          gap: 8px 10px !important;
+          align-items: center;
+        }
+        .feed-ctl-group {
+          flex: 1 1 100% !important;
+          flex-wrap: wrap !important;
+          overflow-x: visible !important;
+          -webkit-mask-image: none !important;
+          mask-image: none !important;
+          gap: 6px !important;
+        }
+        .feed-ctl-group .chip {
+          min-height: 30px !important;
+          padding: 4px 10px !important;
+          font-size: 12px !important;
+          max-width: 100%;
+          white-space: normal;
+          text-align: left;
+        }
+        .feed-count {
+          margin-left: auto;
+          font-size: 12px;
+        }
+      }
+/* /mobile-b-2026-12-02 */
     </style>
   </head>
   <body data-left="on" data-right="on" data-width="normal">
@@ -3125,7 +3326,14 @@
         <div class="side-head">
           <img class="brand-mark" src="/favicon.svg" alt="" width="18" height="18" />
           <span class="side-title" id="vaultLabel">个人技术笔记</span>
+          <button class="tbtn mob-close" id="btnCloseLeft" type="button" title="关闭" aria-label="关闭目录">×</button>
         </div>
+        <nav class="mob-nav" aria-label="快速导航">
+          <a href="#/" data-mob-nav>首页</a>
+          <a href="#/feeds" data-mob-nav>订阅</a>
+          <a href="#/recent" data-mob-nav>最近</a>
+          <button type="button" id="btnMobTheme">亮/暗</button>
+        </nav>
         <div class="vsearch">
           <svg
             width="13"
@@ -3172,6 +3380,9 @@
       <!-- Main -->
       <main class="main">
         <div class="topbar">
+          <button class="tbtn mob-only" id="btnMobMenu" type="button" title="目录与导航" aria-label="目录与导航">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
           <button class="tbtn" id="btnBack" title="Back" aria-label="Back">
             <svg
               width="16"
@@ -3188,6 +3399,9 @@
           </button>
           <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
           <div class="tb-sp"></div>
+          <button class="tbtn mob-only" id="btnMobSearch" type="button" title="搜索笔记" aria-label="搜索笔记">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          </button>
           <button class="kbd-hint" id="btnAppear" title="切换颜色主题" aria-label="切换颜色主题">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20"/><path d="M12 2a6 6 0 0 1 0 20"/>
@@ -3212,6 +3426,7 @@
       <aside class="side side-r" aria-label="Note outline">
         <div class="side-head">
           <span class="side-title" id="rightTitle">Outline</span>
+          <button class="tbtn mob-close" id="btnCloseRight" type="button" title="关闭" aria-label="关闭大纲">×</button>
         </div>
         <div class="side-body scroll" id="rightBody"></div>
       </aside>
@@ -6137,5 +6352,72 @@
           ><img src="/beian-police.png" alt="" width="13" height="14" />{{POLICE}}</a
         >
       </footer>
+
+    <script id="mobile-b-js">
+      /* mobile-b-js-2026-12-02 */
+      (function () {
+        const $id = (id) => document.getElementById(id);
+        const btnMobMenu = $id("btnMobMenu");
+        const btnMobSearch = $id("btnMobSearch");
+        const btnMobTheme = $id("btnMobTheme");
+        const btnCloseLeft = $id("btnCloseLeft");
+        const btnCloseRight = $id("btnCloseRight");
+        const btnLeft = $id("btnLeft");
+        const btnSearch = $id("btnSearch");
+        const btnTheme = $id("btnTheme");
+        const sideScrim = $id("sideScrim");
+
+        function closeDrawers() {
+          document.body.dataset.left = "off";
+          document.body.dataset.right = "off";
+          if (btnLeft) btnLeft.setAttribute("aria-pressed", "false");
+          if (sideScrim) sideScrim.classList.remove("on");
+        }
+
+        if (btnMobMenu && btnLeft) {
+          btnMobMenu.addEventListener("click", () => {
+            btnLeft.click();
+            if (sideScrim && window.innerWidth <= 860) {
+              sideScrim.classList.toggle("on", document.body.dataset.left === "on");
+            }
+          });
+        }
+        if (btnMobSearch && btnSearch) {
+          btnMobSearch.addEventListener("click", () => btnSearch.click());
+        }
+        if (btnMobTheme && btnTheme) {
+          btnMobTheme.addEventListener("click", () => btnTheme.click());
+        }
+        if (btnCloseLeft) btnCloseLeft.addEventListener("click", closeDrawers);
+        if (btnCloseRight) btnCloseRight.addEventListener("click", closeDrawers);
+        document.querySelectorAll("[data-mob-nav]").forEach((el) => {
+          el.addEventListener("click", closeDrawers);
+        });
+
+        function syncMobBeian() {
+          const ft = $id("ft");
+          const view = $id("view");
+          if (!ft || !view) return;
+          const host = view.querySelector(".pad") || view;
+          if (!host || host.querySelector(".mob-beian")) return;
+          const navFooter = document.createElement("footer");
+          navFooter.className = "mob-beian";
+          navFooter.setAttribute("aria-label", "备案信息");
+          navFooter.innerHTML = ft.innerHTML;
+          host.appendChild(navFooter);
+        }
+
+        const viewEl = $id("view");
+        if (viewEl && typeof MutationObserver !== "undefined") {
+          new MutationObserver(() => syncMobBeian()).observe(viewEl, { childList: true });
+        }
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", syncMobBeian);
+        } else {
+          syncMobBeian();
+        }
+        setTimeout(syncMobBeian, 150);
+      })();
+    </script>
   </body>
 </html>
